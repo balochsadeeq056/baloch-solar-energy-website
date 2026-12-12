@@ -1,0 +1,1 @@
+{"description":"Free one-page business website + blog for Baloch Solar Energy (Eleventy + Decap CMS + Netlify).","devDependencies":{"@11ty/eleventy":"^3.0.0"},"engines":{"node":">=18"},"name":"baloch-solar-energy-website","private":true,"scripts":{"build":"eleventy","dev":"eleventy --serve","start":"eleventy --serve"},"version":"1.0.0"}

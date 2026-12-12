@@ -1,0 +1,40 @@
+---
+layout: layouts/base.njk
+---
+<article class="section">
+  <div class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">›</span>
+      <a href="/blog/">Blog</a> <span aria-hidden="true">›</span>
+      <span aria-current="page">{{ title }}</span>
+    </nav>
+    <h1>{{ title }}</h1>
+    <p class="post-meta">
+      Published {{ date | readableDate }}
+      {% if updated %}· Updated {{ updated | readableDate }}{% endif %}
+      · By {{ author or site.name }}
+      {% if category %}· {{ category }}{% endif %}
+    </p>
+    {% if image %}
+    <figure class="post-hero">
+      <img src="{{ image }}" alt="{{ imageAlt or title }}" loading="lazy" width="960" height="540">
+    </figure>
+    {% endif %}
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+    {% if tags %}
+    <p class="tag-list">
+      {% for tag in tags %}{% if tag != "post" %}<span class="tag">{{ tag }}</span>{% endif %}{% endfor %}
+    </p>
+    {% endif %}
+    <div class="cta-box">
+      <h2>Planning a solar system in {{ site.city }}?</h2>
+      <p>Get free guidance on system size, type and cost planning for your home or business.</p>
+      <p>
+        <a class="btn btn-amber" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Assalamualaikum, I read your blog and want solar guidance.' | urlencode }}" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a class="btn btn-outline" href="/#contact">Request a Quote</a>
+      </p>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 104" role="img" aria-labelledby="title desc">
+  <title id="title">Baloch Solar Energy</title>
+  <desc id="desc">White Baloch Solar Energy logo with an amber sun and solar panel icon for navy backgrounds.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a63"/>
+      <stop offset="1" stop-color="#06182b"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect x="4" y="8" width="88" height="88" rx="24" fill="#ffffff"/>
+    <circle cx="66" cy="34" r="15" fill="#f4b942"/>
+    <g stroke="#f4b942" stroke-width="4" stroke-linecap="round">
+      <path d="M66 10v8M90 34h-8M83 17l-6 6M49 17l6 6"/>
+    </g>
+    <g transform="translate(18 52) skewX(-14)">
+      <rect x="0" y="0" width="62" height="32" rx="5" fill="url(#panel)"/>
+      <path d="M16 0v32M31 0v32M47 0v32M0 16h62" stroke="#dbeafe" stroke-width="3"/>
+    </g>
+    <path d="M18 92c15-7 28-7 42 0 8 4 15 4 22 0" fill="none" stroke="#f4b942" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="112" y="43" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="1.2" fill="#ffffff">BALOCH</text>
+  <text x="112" y="76" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="800" letter-spacing="3.4" fill="#f4b942">SOLAR ENERGY</text>
+  <text x="113" y="96" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#cbd8e6">DERA GHAZI KHAN</text>
+</svg>

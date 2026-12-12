@@ -1,0 +1,72 @@
+# Decap CMS configuration for Baloch Solar Energy.
+# Backend: Netlify Identity + Git Gateway (free on Netlify).
+# After deploying, enable Identity and Git Gateway in the Netlify dashboard,
+# then invite the website owner as a user. She logs in at /admin to write blogs.
+backend:
+  name: git-gateway
+  branch: main
+
+# Editorial workflow gives Draft -> In Review -> Ready columns.
+# Remove this line if you prefer simple direct publishing.
+publish_mode: editorial_workflow
+
+media_folder: "src/assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+site_url: https://baloch-solar-energy.netlify.app
+display_url: https://baloch-solar-energy.netlify.app
+logo_url: /assets/images/baloch-solar-logo.svg
+
+collections:
+  - name: "blog"
+    label: "Blog Articles"
+    label_singular: "Blog Article"
+    folder: "src/blog"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Article Title", name: "title", widget: "string", hint: "Clear title with your main keyword, e.g. Hybrid Solar Systems Explained" }
+      - { label: "SEO Title (optional)", name: "seoTitle", widget: "string", required: false, hint: "Title shown on Google. Leave empty to use the article title." }
+      - { label: "Meta Description (for Google)", name: "description", widget: "text", hint: "1-2 lines, about 150 characters, describing the article for Google search results." }
+      - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Updated Date (optional)", name: "updated", widget: "datetime", required: false, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Author", name: "author", widget: "string", default: "Baloch Solar Energy" }
+      - { label: "Category", name: "category", widget: "string", required: false, default: "Solar Guide" }
+      - { label: "Tags", name: "tags", widget: "list", required: false, hint: "Add a few keyword tags, e.g. hybrid solar, lithium battery" }
+      - { label: "Featured Image", name: "image", widget: "image", required: false, default: "/assets/images/baloch-solar-installation.jpg" }
+      - { label: "Featured Image Alt Text", name: "imageAlt", widget: "string", required: false, hint: "Describe the image in words — helps Google and accessibility." }
+      - { label: "Draft (hide from website)", name: "draft", widget: "boolean", default: false, hint: "Turn ON while writing. Turn OFF to publish on the website." }
+      - { label: "Article Content", name: "body", widget: "markdown", hint: "Use headings, short paragraphs and links to homepage sections like /#services and /#contact." }
+
+  - name: "settings"
+    label: "Website Settings"
+    files:
+      - name: "site"
+        label: "Business & Homepage Settings"
+        file: "src/_data/site.json"
+        fields:
+          - { label: "Business Name", name: "name", widget: "string" }
+          - { label: "Website URL", name: "url", widget: "string", hint: "Your live website address, e.g. https://baloch-solar-energy.netlify.app — change this if your Netlify subdomain is different, and again when you connect your own domain." }
+          - { label: "Website Description (SEO)", name: "description", widget: "text" }
+          - { label: "Phone Number", name: "phone", widget: "string" }
+          - { label: "Phone Link (no spaces)", name: "phoneLink", widget: "string", hint: "Example: +923416464678" }
+          - { label: "Secondary Phone", name: "secondaryPhone", widget: "string", required: false }
+          - { label: "Secondary Phone Link (no spaces)", name: "secondaryPhoneLink", widget: "string", required: false }
+          - { label: "WhatsApp Number (country code, no + or spaces)", name: "whatsapp", widget: "string", hint: "Example: 923416464678" }
+          - { label: "Email", name: "email", widget: "string" }
+          - { label: "Full Address", name: "address", widget: "string" }
+          - { label: "Street / Area", name: "streetAddress", widget: "string" }
+          - { label: "City", name: "city", widget: "string" }
+          - { label: "Region / Province", name: "region", widget: "string" }
+          - { label: "Postal Code", name: "postalCode", widget: "string", required: false }
+          - { label: "Country Code", name: "country", widget: "string", default: "PK" }
+          - { label: "Opening Hours", name: "hours", widget: "string" }
+          - { label: "Facebook Page Link", name: "facebook", widget: "string", required: false }
+          - { label: "Google Map Search Text", name: "mapQuery", widget: "string" }
+          - { label: "Homepage Main Heading", name: "heroHeading", widget: "string" }
+          - { label: "Homepage Intro Text", name: "heroText", widget: "text" }
+          - { label: "About Heading", name: "aboutHeading", widget: "string" }
+          - { label: "About Text", name: "aboutText", widget: "text" }
+          - { label: "Service Area", name: "serviceArea", widget: "string" }

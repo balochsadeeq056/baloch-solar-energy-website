@@ -1,0 +1,200 @@
+---
+layout: layouts/base.njk
+title: Baloch Solar Energy | Solar Panels & Installation in Dera Ghazi Khan
+description: Baloch Solar Energy — solar panel installation, on-grid, off-grid and hybrid solar systems, inverters, lithium batteries and maintenance in Dera Ghazi Khan. Call or WhatsApp +92 341 6464678.
+permalink: /
+---
+<section class="hero" id="home">
+  <div class="hero-media" aria-hidden="true">
+    <img src="/assets/images/baloch-solar-installation.jpg" alt="" width="960" height="960" fetchpriority="high">
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ site.name }} · {{ site.city }}</p>
+      <h1>{{ site.heroHeading }}</h1>
+      <p class="hero-text">{{ site.heroText }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="#contact">Get a Free Quote</a>
+        <a class="btn btn-light" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Assalamualaikum, I want information about a solar system.' | urlencode }}" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+      <ul class="hero-points">
+        <li>Residential, commercial &amp; industrial systems</li>
+        <li>On-grid, off-grid &amp; hybrid options</li>
+        <li>{{ site.hours }} — call {{ site.phone }}</li>
+      </ul>
+    </div>
+    <aside class="hero-card" aria-label="Free solar guidance">
+      <p class="hero-card-label">Free Guidance</p>
+      <h2>Tell us your solar requirement</h2>
+      <p>Share your city and the load you want to run — fans, lights, fridge, AC or machinery — and we will guide you on a suitable system.</p>
+      <p class="hero-card-phone"><a href="tel:{{ site.phoneLink }}">Call: {{ site.phone }}</a></p>
+      <p>{{ site.hours }}</p>
+      <a class="btn btn-amber btn-block" href="#contact">Request a Quote</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container two-col">
+    <div>
+      <p class="eyebrow dark">About Us</p>
+      <h2>{{ site.aboutHeading }}</h2>
+      <p>{{ site.aboutText }}</p>
+      <p>From choosing the right panel and inverter size to installation, battery backup and maintenance, our goal is simple: a solar system that works reliably for your home or business, explained in easy words before you decide.</p>
+      <a class="btn btn-navy" href="#services">Explore Our Services</a>
+    </div>
+    <figure class="about-photo">
+      <img src="/assets/images/baloch-solar-installation.jpg" alt="Solar panels being installed on a rooftop by Baloch Solar Energy in Dera Ghazi Khan" loading="lazy" width="960" height="960">
+      <figcaption>Solar panel installation by {{ site.name }}, {{ site.city }}.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-tint" id="services">
+  <div class="container">
+    <p class="eyebrow dark">Our Services</p>
+    <h2>Solar services for homes and businesses</h2>
+    <p class="section-intro">Complete solar solutions — system planning, installation and maintenance. We also help with net metering guidance, battery installation and inverter installation.</p>
+    <div class="card-grid">
+      {% for service in catalog.services %}
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">{{ service.icon | capitalize | first }}</div>
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.text }}</p>
+        <a href="#contact">Ask about this service</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="container">
+    <p class="eyebrow dark">Solar Products</p>
+    <h2>Panels, inverters, batteries &amp; complete systems</h2>
+    <p class="section-intro">Product options are matched to your load and budget. Contact us for current availability and guidance on the right size for your home or business.</p>
+    <div class="card-grid">
+      {% for product in catalog.products %}
+      <article class="card">
+        <div class="card-icon" aria-hidden="true">{{ product.icon | capitalize | first }}</div>
+        <h3>{{ product.title }}</h3>
+        <p>{{ product.text }}</p>
+        <a href="https://wa.me/{{ site.whatsapp }}?text={{ ('Assalamualaikum, I want information about ' + product.title + '.') | urlencode }}" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint" id="why-us">
+  <div class="container">
+    <p class="eyebrow dark">Why Choose Us</p>
+    <h2>Why customers choose {{ site.name }}</h2>
+    <div class="card-grid">
+      {% for item in catalog.whyChooseUs %}
+      <article class="card">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <h3 class="process-heading">How it works</h3>
+    <ol class="process-grid">
+      {% for step in catalog.process %}
+      <li class="card">
+        <span class="step-number">{{ loop.index }}</span>
+        <h4>{{ step.title }}</h4>
+        <p>{{ step.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="blog">
+  <div class="container">
+    <p class="eyebrow dark">Solar Guide &amp; Blog</p>
+    <h2>Learn before you install</h2>
+    <p class="section-intro">Simple guides about solar systems, batteries, inverters and maintenance for homes and businesses in Pakistan.</p>
+    <div class="card-grid">
+      {% for post in collections.posts %}{% if loop.index <= 3 %}
+      <article class="card post-card">
+        {% if post.data.image %}
+        <img src="{{ post.data.image }}" alt="{{ post.data.imageAlt or post.data.title }}" loading="lazy" width="640" height="360">
+        {% endif %}
+        <p class="post-meta">{{ post.date | readableDate }}{% if post.data.category %} · {{ post.data.category }}{% endif %}</p>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        <p>{{ post.data.description }}</p>
+        <a href="{{ post.url }}">Read article</a>
+      </article>
+      {% endif %}{% endfor %}
+    </div>
+    <p class="center"><a class="btn btn-navy" href="/blog/">View All Articles</a></p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to Switch to Solar Energy?</h2>
+      <p>Contact {{ site.name }} today to discuss your solar energy requirements.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-amber" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Assalamualaikum, I want to switch to solar energy.' | urlencode }}" target="_blank" rel="noopener">WhatsApp Us</a>
+      <a class="btn btn-light" href="#contact">Request a Quote</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container two-col contact-grid">
+    <div>
+      <p class="eyebrow dark">Contact Us</p>
+      <h2>Get a free solar quote</h2>
+      <p>Tell us your requirement and we will contact you with guidance. You can also call or WhatsApp us directly — we are open 24 hours.</p>
+      <ul class="contact-list large">
+        <li><strong>Address:</strong> {{ site.address }}</li>
+        <li><strong>Phone / WhatsApp:</strong> <a href="tel:{{ site.phoneLink }}">{{ site.phone }}</a></li>
+        <li><strong>Secondary phone:</strong> <a href="tel:{{ site.secondaryPhoneLink }}">{{ site.secondaryPhone }}</a></li>
+        <li><strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><strong>Hours:</strong> {{ site.hours }}</li>
+        <li><strong>Facebook:</strong> <a href="{{ site.facebook }}" target="_blank" rel="noopener">{{ site.name }} on Facebook</a></li>
+      </ul>
+      <div class="map-wrap">
+        <iframe title="Map — {{ site.address }}" src="https://www.google.com/maps?q={{ site.mapQuery | urlencode }}&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+    <form class="quote-form" name="quote" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="quote">
+      <p class="hidden-field">
+        <label>Do not fill this field: <input name="bot-field"></label>
+      </p>
+      <h3>Request a Quote</h3>
+      <label for="q-name">Your Name *</label>
+      <input id="q-name" name="name" type="text" autocomplete="name" required>
+      <label for="q-phone">Phone / WhatsApp Number *</label>
+      <input id="q-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="q-email">Email Address</label>
+      <input id="q-email" name="email" type="email" autocomplete="email">
+      <label for="q-city">City *</label>
+      <input id="q-city" name="city" type="text" autocomplete="address-level2" required>
+      <label for="q-requirement">Solar Requirement</label>
+      <select id="q-requirement" name="requirement">
+        <option>Home solar system</option>
+        <option>Commercial solar system</option>
+        <option>Industrial solar system</option>
+        <option>On-grid system</option>
+        <option>Off-grid system</option>
+        <option>Hybrid system</option>
+        <option>Solar panels only</option>
+        <option>Inverter / battery</option>
+        <option>Maintenance / repair</option>
+        <option>Other</option>
+      </select>
+      <label for="q-message">Message</label>
+      <textarea id="q-message" name="message" rows="4" placeholder="Example: I want to run 4 fans, 6 lights, 1 fridge and 1 AC."></textarea>
+      <button class="btn btn-amber btn-block" type="submit">Send Quote Request</button>
+      <p class="form-note">Prefer WhatsApp? <a href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">Message us directly</a>.</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: Solar Blog & Guides
+description: Simple solar guides from Baloch Solar Energy — on-grid, off-grid and hybrid systems, inverters, batteries, maintenance and solar tips for homes and businesses in Pakistan.
+permalink: /blog/
+---
+<section class="section">
+  <div class="container">
+    <p class="eyebrow dark">Blog</p>
+    <h1>Solar guides &amp; articles</h1>
+    <p class="section-intro">Learn about solar systems in simple words before you install — system types, batteries, inverters, maintenance and practical tips for {{ site.city }} and across Pakistan.</p>
+    <div class="card-grid">
+      {% for post in collections.posts %}
+      <article class="card post-card">
+        {% if post.data.image %}
+        <img src="{{ post.data.image }}" alt="{{ post.data.imageAlt or post.data.title }}" loading="lazy" width="640" height="360">
+        {% endif %}
+        <p class="post-meta">{{ post.date | readableDate }}{% if post.data.category %} · {{ post.data.category }}{% endif %}</p>
+        <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+        <p>{{ post.data.description }}</p>
+        <a href="{{ post.url }}">Read article</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+# Netlify deployment settings for Baloch Solar Energy (free hosting).
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Long cache for static assets, short cache for HTML so blog updates show quickly.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Friendly 404 handling.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
